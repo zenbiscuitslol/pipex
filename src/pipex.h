@@ -6,7 +6,7 @@
 /*   By: pprejith <pprejith@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 12:58:55 by pprejith          #+#    #+#             */
-/*   Updated: 2025/08/26 15:10:34 by pprejith         ###   ########.fr       */
+/*   Updated: 2025/08/26 16:00:51 by pprejith         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <fcntl.h>
+
+# include "libft.h"
 
 void	handle_error(char *error_msg, int exit_code);
 
