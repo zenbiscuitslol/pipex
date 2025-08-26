@@ -6,7 +6,7 @@
 /*   By: pprejith <pprejith@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 12:56:43 by pprejith          #+#    #+#             */
-/*   Updated: 2025/08/26 18:49:08 by pprejith         ###   ########.fr       */
+/*   Updated: 2025/08/26 19:02:41 by pprejith         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ char	*get_env(char *name, char **envp)
 	return (NULL);
 }
 
-char	*find_cmd_path(char *cmd, char **envp)
+char	*find_cmd_path(char *cmd)
 {
 	char	*path;
 	char	**dirs;
