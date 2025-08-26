@@ -6,7 +6,7 @@
 /*   By: pprejith <pprejith@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 12:56:39 by pprejith          #+#    #+#             */
-/*   Updated: 2025/08/26 15:17:00 by pprejith         ###   ########.fr       */
+/*   Updated: 2025/08/26 20:35:41 by pprejith         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,5 +28,7 @@ int	main(int argc, char **argv, char **envp)
 		handle_error("Error: Can't create outfile", 1);
 	close(fd_in);
 	close(fd_out);
+
+	exec_pipex(fd_in, fd_out, argv, envp);
 	return (0);
 }
