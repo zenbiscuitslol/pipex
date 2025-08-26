@@ -6,7 +6,7 @@
 /*   By: pprejith <pprejith@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 12:58:55 by pprejith          #+#    #+#             */
-/*   Updated: 2025/08/26 19:03:01 by pprejith         ###   ########.fr       */
+/*   Updated: 2025/08/26 19:35:51 by pprejith         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,10 @@
 # define PIPEX_H
 
 # include <errno.h>
-# include <stdlib.h>
-# include <unistd.h>
 # include <fcntl.h>
+# include <stdio.h>
+# include <unistd.h>
+# include <sys/wait.h>
 
 # include "libft.h"
 

@@ -6,7 +6,7 @@
 /*   By: pprejith <pprejith@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 12:56:46 by pprejith          #+#    #+#             */
-/*   Updated: 2025/08/26 19:29:46 by pprejith         ###   ########.fr       */
+/*   Updated: 2025/08/26 20:33:01 by pprejith         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,4 +29,28 @@ void	child_process(int input_fd, int output_fd, char *cmd, char **envp)
 		handle_error("Error executing command", 127);
 		exit(127);
 	}
+}
+
+void	exec_pipex(int fd_in, int fd_out, char **argv, char **envp)
+{
+	int		pipe_fds[2];
+	pid_t	pid1;
+	pid_t	pid2;
+
+	if (pipe(pipe_fds) == -1)
+		handle_error("Pipe not created", 1);
+	pid1 = fork();
+	if (pid1 < 0)
+		handle_error("Couldn't fork", 1);
+	else if (pid1 == 0)
+		child_process(fd_in, pipe_fds[1], argv[2], envp);
+	pid2 = fork();
+	if (pid2 < 0)
+		handle_error("Couldn't fork", 1);
+	else if (pid2 == 0)
+		child_process(pipe_fds[0], fd_out, argv[3], envp);
+	close(pipe_fds[0]);
+	close(pipe_fds[1]);
+	waitpid(pid1, NULL, 0);
+	waitpid(pid2, NULL, 0);
 }
