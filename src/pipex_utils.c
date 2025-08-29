@@ -6,7 +6,7 @@
 /*   By: pprejith <pprejith@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 12:56:43 by pprejith          #+#    #+#             */
-/*   Updated: 2025/08/26 19:02:41 by pprejith         ###   ########.fr       */
+/*   Updated: 2025/08/29 21:07:09 by pprejith         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ char	*get_env(char *name, char **envp)
 	return (NULL);
 }
 
-char	*find_cmd_path(char *cmd)
+char	*find_cmd_path(char *cmd, char **envp)
 {
 	char	*path;
 	char	**dirs;
@@ -57,22 +57,22 @@ char	*find_cmd_path(char *cmd)
 	int		i;
 
 	if (access(cmd, X_OK) == 0)
-		return (cmd);
-	path = getenv("PATH");
+		return (ft_strjoin("", cmd));
+	path = get_env("PATH", envp);
 	if (!path)
 		return (NULL);
 	dirs = ft_split(path, ':');
+	if (!dirs)
+		return (NULL);
 	i = -1;
 	while (dirs[++i])
 	{
-		full_path = ft_strjoin_three(dirs[i], "/", cmd);
+		full_path = ft_strjoin(dirs[i], "/");
+		full_path = ft_strjoin(full_path, cmd);
 		if (access(full_path, X_OK) == 0)
-		{
-			free(dirs);
-			return (full_path);
-		}
+			return (free_array(dirs), full_path);
 		free(full_path);
 	}
-	free(dirs);
+	free_array(dirs);
 	return (NULL);
 }
